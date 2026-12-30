@@ -10,6 +10,8 @@ Token_Kind :: enum {
 	ATOM,
 	L_PAREN,
 	R_PAREN,
+	L_BRACKET,
+	R_BRACKET,
 }
 
 Token :: struct {
@@ -30,6 +32,12 @@ next_token :: proc(l: ^Lexer) -> Token {
 	case ')':
 		l.offset += 1
 		return Token{.R_PAREN, ")"}
+	case '[':
+		l.offset += 1
+		return Token{.L_BRACKET, "["}
+	case ']':
+		l.offset += 1
+		return Token{.R_BRACKET, "]"}
 	}
 	for l.offset < len(l.src) && !is_delimiter(l.src[l.offset]) {
 		l.offset += 1
@@ -47,7 +55,7 @@ skip_whitespace :: proc(l: ^Lexer) {
 	}
 }
 
-DELIMITERS :: WHITESPACE + {'(', ')'}
+DELIMITERS :: WHITESPACE + {'(', ')', '[', ']'}
 
 is_delimiter :: proc(c: u8) -> bool {
 	return int(c) in DELIMITERS

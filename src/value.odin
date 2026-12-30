@@ -2,22 +2,31 @@ package clodin
 
 Value :: union {
 	List,
+	Vector,
 	Symbol,
 	Native,
 	Literal,
 }
 
-List :: []Value
+List :: distinct []Value
+Vector :: distinct []Value
 
-Symbol :: struct {
-	name: string,
+Symbol :: union {
+	string,
+	Special_Form,
+}
+
+Special_Form :: enum {
+	Def,
+	Let,
+	If,
 }
 
 string_to_val :: proc(s: string) -> Value {
-	return Value(Symbol{s})
+	return Value(Symbol(s))
 }
 as_string :: proc(val: Value) -> string {
-	return val.(Symbol).name
+	return val.(Symbol).(string)
 }
 
 Function :: proc(args: []Value) -> (Value, Eval_Error)
@@ -26,6 +35,7 @@ Native :: Function
 
 Literal :: union {
 	Number,
+	bool,
 }
 
 Number :: union {

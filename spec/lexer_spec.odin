@@ -49,6 +49,21 @@ parens_tokenize :: proc(t: ^testing.T) {
 }
 
 @(test)
+brackets_tokenize :: proc(t: ^testing.T) {
+	l := sut.Lexer{"[1]", 0}
+	lbracket := sut.next_token(&l)
+	sut.next_token(&l)
+	rbracket := sut.next_token(&l)
+	eof := sut.next_token(&l)
+	testing.expect_value(t, lbracket.kind, .L_BRACKET)
+	testing.expect_value(t, lbracket.text, "[")
+	testing.expect_value(t, rbracket.kind, .R_BRACKET)
+	testing.expect_value(t, rbracket.text, "]")
+	testing.expect_value(t, eof.kind, .EOF)
+	testing.expect_value(t, eof.text, "")
+}
+
+@(test)
 functions_tokenize :: proc(t: ^testing.T) {
 	l := sut.Lexer{"(foo)", 0}
 	lparen := sut.next_token(&l)

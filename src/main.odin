@@ -10,10 +10,10 @@ main :: proc() {
 
 	env_map := make(map[Symbol]Value)
 	defer delete(env_map)
-	env_map[Symbol{"+"}] = Value(Native(add))
-	env_map[Symbol{"-"}] = Value(Native(sub))
-	env := Env{env_map}
-
+	env_map[Symbol("+")] = Value(Native(add))
+	env_map[Symbol("-")] = Value(Native(sub))
+	env := Env{env_map, nil}
+	// leaks ^
 	arena: virtual.Arena
 	err := virtual.arena_init_growing(&arena)
 	ensure(err == nil)
